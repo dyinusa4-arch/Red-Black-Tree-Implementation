@@ -97,7 +97,7 @@ describe("Insertion Integration Tests", () => {
         tree = new RedBlackTree<number>((a, b) => a - b);
     });
 
-    test("multiple insertions maintain Red-Black Tree properties", () => {
+    test("multiple insertions maintain Red-Black Tree properties: Left Rotation", () => {
         tree.insert(10);
         expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
 
@@ -107,16 +107,66 @@ describe("Insertion Integration Tests", () => {
         tree.insert(30);
         expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
 
-        tree.insert(40);
-        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
-
-        tree.insert(50);
-        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
-
-        tree.insert(60);
-        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
-
-        expect(tree.sizeOfTree()).toBe(6);
+        expect(tree.sizeOfTree()).toBe(3);
         expect(tree.rootOfTree()?.value).toBe(20);
+    });
+
+    test("multiple insertions maintain Red-Black Tree properties: Right Rotation", () => {
+        tree.insert(30);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(20);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(10);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        expect(tree.sizeOfTree()).toBe(3);
+        expect(tree.rootOfTree()?.value).toBe(20);
+    });
+
+    test("multiple insertions maintain Red-Black Tree properties: L-R rotation", () => {
+        tree.insert(30);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(10);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(20);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        expect(tree.sizeOfTree()).toBe(3);
+        expect(tree.rootOfTree()?.value).toBe(20);
+    });
+
+    test("multiple insertions maintain Red-Black Tree properties: R-L rotation", () => {
+        tree.insert(10);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(30);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(20);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        expect(tree.sizeOfTree()).toBe(3);
+        expect(tree.rootOfTree()?.value).toBe(20);
+    });
+
+    test("multiple insertions maintain Red-Black Tree properties: recoloring", () => {
+        tree.insert(10);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(5);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(15);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(1);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        expect(tree.sizeOfTree()).toBe(4);
+        expect(tree.rootOfTree()?.value).toBe(10);
     });
 });
