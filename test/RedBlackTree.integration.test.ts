@@ -22,6 +22,8 @@ function validateRedBlackProperties<T>(tree: RedBlackTree<T>): boolean {
         return false;
     }
 
+    //BST validation
+
     return true;
 }
 
@@ -67,4 +69,20 @@ function blackHeight<T>(x: Node1<T> | null): number {
     }
 
     return leftCount;
+}
+
+function BSTvalidation<T>(x: Node1<T> | null, compare: (a: T, b: T ) => number, min: T | null = null, max: T | null = null): boolean {
+    if (x === null) {
+        return true;
+    }
+
+    if (min !== null && compare(x.value, min) <= 0) {
+        return false;
+    }
+
+    if (max !== null && compare(x.value, max) >= 0) {
+        return false;
+    }
+
+    return BSTvalidation(x.left, compare, min, x.value) && BSTvalidation(x.right, compare, x.value, max);
 }
