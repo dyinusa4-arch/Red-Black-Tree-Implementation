@@ -5,7 +5,7 @@ import { RedBlackTree } from "../src/RedBlackTree";
 * Testing method to ensure properties of Red-Black Trees are satisfied
 * after return from a method call.
 */
-function validateRedBlackProperties<T>(tree: RedBlackTree<T>): boolean {
+function validateRedBlackProperties<T>(tree: RedBlackTree<T>, compare: (a: T, b: T ) => number): boolean {
     //Root is black
     let root: Node1<T> | null = tree.rootOfTree();
     if (root !== null && root.color !== "BLACK") {
@@ -23,6 +23,9 @@ function validateRedBlackProperties<T>(tree: RedBlackTree<T>): boolean {
     }
 
     //BST validation
+    if (!BSTvalidation(root, compare)) {
+        return false;
+    }
 
     return true;
 }
