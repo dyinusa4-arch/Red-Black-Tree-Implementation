@@ -13,13 +13,23 @@ function validateRedBlackProperties<T>(tree: RedBlackTree<T>): boolean {
     }
 
     //Every red node has black children
-    if (!hasBlackChildren) {
+    if (!hasBlackChildren(root)) {
         return false;
     }
+
+    //Black height property
+    if (blackHeight(root) === -1) {
+        return false;
+    }
+
     return true;
 }
 
-function hasBlackChildren(x: Node1<any> | null): boolean {
+/*
+* Return false if a node is red and has a red child. Returns
+* false otherwise.
+*/
+function hasBlackChildren<T>(x: Node1<T> | null): boolean {
     if (x === null) {
         return true;
     }
@@ -28,4 +38,33 @@ function hasBlackChildren(x: Node1<any> | null): boolean {
         return false;
     }
     return hasBlackChildren(x.left) && hasBlackChildren(x.right);
+}
+
+/*
+* Checks the black height property on the tree rooted at x.
+* Returns blackHeight if satisfied and -1 otherwise
+*/
+function blackHeight<T>(x: Node1<T> | null): number {
+    let blackCount = 0;
+
+    if (x === null) {
+        return 1;
+    }
+
+    let leftCount = blackHeight(x.left);
+    let rightCount = blackHeight(x.right);
+
+    if (leftCount === -1 || rightCount === -1) {
+        return -1;
+    }
+
+    if (leftCount != rightCount) {
+        return -1
+    }
+
+    if (x.color === "BLACK") {
+        return leftCount + 1;
+    }
+
+    return leftCount;
 }
