@@ -82,18 +82,6 @@ describe("Searching Tests", () => {
     });
 });
 
-describe("Traversal Tests", () => {
-    let tree: RedBlackTree<number>;
-
-    beforeEach(() => {
-        tree = new RedBlackTree((a, b) => a - b);
-    });
-
-    test("Traversal on empty tree", () => {
-        tree.inOrderTreeWalk();
-    });
-});
-
 describe("Deletion Tests", () => {
     let tree: RedBlackTree<number>;
 

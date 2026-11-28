@@ -89,3 +89,34 @@ function BSTvalidation<T>(x: Node1<T> | null, compare: (a: T, b: T ) => number, 
 
     return BSTvalidation(x.left, compare, min, x.value) && BSTvalidation(x.right, compare, x.value, max);
 }
+
+describe("Insertion Integration Tests", () => {
+    let tree: RedBlackTree<number>;
+
+    beforeEach(() => {
+        tree = new RedBlackTree<number>((a, b) => a - b);
+    });
+
+    test("multiple insertions maintain Red-Black Tree properties", () => {
+        tree.insert(10);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(20);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(30);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(40);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(50);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        tree.insert(60);
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+
+        expect(tree.sizeOfTree()).toBe(6);
+        expect(tree.rootOfTree()?.value).toBe(20);
+    });
+});
