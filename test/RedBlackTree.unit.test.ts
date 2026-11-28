@@ -73,5 +73,11 @@ describe("Searching Tests", () => {
         let x: Node1<number> | null = tree.searchNode(54);
         expect(x).toBeNull();
         expect(tree.sizeOfTree()).toBe(6);
-    })
+    });
+
+    test("Searching in an empty tree returns null", () => {
+    tree = new RedBlackTree<number>((a, b) => a - b);
+
+    expect(tree.searchNode(10)).toBeNull();
+});
 });
