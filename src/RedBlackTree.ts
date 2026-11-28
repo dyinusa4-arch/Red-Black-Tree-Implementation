@@ -419,9 +419,7 @@ export class RedBlackTree<T> {
 
             // Case where sibling and both children are black
             if (
-                s === null ||
-                (this.isBlack(s.left) && this.isBlack(s.right))
-            ) {
+                s === null || (this.isBlack(s.left) && this.isBlack(s.right))) {
                 if (s !== null) {
                     s.color = "RED";
                 }
@@ -476,9 +474,7 @@ export class RedBlackTree<T> {
 
             // Case where sibling and both children are black
             if (
-                s === null ||
-                (this.isBlack(s.left) && this.isBlack(s.right))
-            ) {
+                s === null || (this.isBlack(s.left) && this.isBlack(s.right))) {
                 if (s !== null) {
                     s.color = "RED";
                 }
@@ -591,5 +587,14 @@ export class RedBlackTree<T> {
         this.inOrderWalkHelper(x.left);
         console.log(x.value);
         this.inOrderWalkHelper(x.right);
+    }
+
+    /*
+    * Returns the root of the tree.
+    *
+    * Runs in O(1) time.
+    */
+    public rootOfTree(): Node1<T> | null {
+        return this.root;
     }
 }
