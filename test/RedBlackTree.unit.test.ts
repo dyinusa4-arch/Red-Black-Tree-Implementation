@@ -97,6 +97,7 @@ describe("Deletion Tests", () => {
         }
         expect(tree.rootOfTree()).toBeNull();
         expect(tree.sizeOfTree()).toBe(0);
+        expect(tree.searchNode(10)).toBeNull();
     });
 
     test("Deletion with many nodes", () => {
@@ -111,5 +112,6 @@ describe("Deletion Tests", () => {
             tree.delete(x);
         }
         expect(tree.sizeOfTree()).toBe(5);
+        expect(tree.searchNode(30)).toBeNull();
     });
 })

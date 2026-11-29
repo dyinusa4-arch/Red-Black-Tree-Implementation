@@ -3,7 +3,8 @@
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "^8.4.0"
   },
   "name": "red-black-tree-implementation",
   "version": "1.0.0",
@@ -13,7 +14,8 @@
     "test": "test"
   },
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "visualize": "vite visualization"
   },
   "keywords": [],
   "author": "",
