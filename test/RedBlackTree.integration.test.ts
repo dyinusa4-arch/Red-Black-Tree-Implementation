@@ -192,4 +192,52 @@ describe("Deletion Integration Tests", () => {
 
         expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
     });
-})
+
+    test("Deleting a leaf", () => {
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(15);
+
+        let x: Node1<number> | null = tree.searchNode(5);
+        if (x !== null) {
+            tree.delete(x);
+        }
+
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+        expect(tree.sizeOfTree()).toBe(2);
+        expect(tree.searchNode(5)).toBeNull();
+    });
+
+    test("Deleting a node with one child", () => {
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(15);
+        tree.insert(12);
+
+        let x: Node1<number> | null = tree.searchNode(15);
+        if (x !== null) {
+            tree.delete(x);
+        }
+
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+        expect(tree.sizeOfTree()).toBe(3);
+        expect(tree.searchNode(15)).toBeNull();
+    });
+
+    test("Deleting a node with two children", () => {
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(15);
+        tree.insert(12);
+        tree.insert(20);
+
+        let x: Node1<number> | null = tree.searchNode(15);
+        if (x !== null) {
+            tree.delete(x);
+        }
+
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+        expect(tree.sizeOfTree()).toBe(4);
+        expect(tree.searchNode(15)).toBeNull();
+    });
+});
