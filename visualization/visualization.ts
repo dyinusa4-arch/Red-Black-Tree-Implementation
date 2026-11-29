@@ -67,15 +67,40 @@ function drawNode(node: Node1<number>, x: number, y: number) {
 }
 
 
-function displayNodes(node: Node1<number> | null, x: number, y: number) {
+function displayNodes(node: Node1<number> | null, x: number, y: number, isLeftChild: boolean | null = null) {
     if (node === null) {
         return;
     }
 
+    //creates connection lines
+    if (isLeftChild !== null) {
+    const parentX = isLeftChild ? x + 100 : x - 100;
+    const parentY = y - 50;
+
+    const line = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "line"
+    );
+
+    line.setAttribute("x1", parentX.toString());
+    line.setAttribute("y1", parentY.toString());
+    line.setAttribute("x2", x.toString());
+    line.setAttribute("y2", y.toString());
+
+    line.setAttribute("stroke", "#555555");
+    line.setAttribute("stroke-width", "2");
+
+    if (svg === null) {
+        throw new Error("Could not find SVG element.");
+    }
+
+    svg.appendChild(line);
+}
+
     //displays root
     drawNode(node, x, y);
-    displayNodes(node.left, x - 100, y + 50);
-    displayNodes(node.right, x + 100, y + 50);
+    displayNodes(node.left, x - 100, y + 50, true);
+    displayNodes(node.right, x + 100, y + 50, false);
 }
 
 displayNodes(root, 400, 50);
