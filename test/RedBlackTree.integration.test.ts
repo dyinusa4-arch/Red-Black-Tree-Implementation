@@ -94,7 +94,7 @@ describe("Insertion Integration Tests", () => {
     let tree: RedBlackTree<number>;
 
     beforeEach(() => {
-        tree = new RedBlackTree<number>((a, b) => a - b);
+        tree = new RedBlackTree((a, b) => a - b);
     });
 
     test("multiple insertions maintain Red-Black Tree properties: Left Rotation", () => {
@@ -170,3 +170,26 @@ describe("Insertion Integration Tests", () => {
         expect(tree.rootOfTree()?.value).toBe(10);
     });
 });
+
+describe("Deletion Integration Tests", () => {
+    let tree: RedBlackTree<number>;
+    beforeEach(() => {
+        tree = new RedBlackTree((a,b) => a - b);
+    });
+
+    test("deleting the root", () => {
+        tree.insert(10);
+        tree.insert(20);
+        tree.insert(30);
+        tree.insert(40);
+        tree.insert(50);
+        tree.insert(60);
+
+        let x: Node1<number> | null = tree.searchNode(20);
+        if (x !== null) {
+            tree.delete(x);
+        }
+
+        expect(validateRedBlackProperties(tree, (a, b) => a - b)).toBe(true);
+    });
+})
