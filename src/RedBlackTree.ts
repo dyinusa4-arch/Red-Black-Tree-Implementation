@@ -175,8 +175,10 @@ export class RedBlackTree<T> {
     //Checks if RL or LR situation and performs appropriate rotation that would put you in case III
     if (xParent !== null && xGrandParent !== null && x === xParent.right && xParent === xGrandParent.left) {
         this.leftRotate(xParent);
+        x = xParent;
     } else if (xParent !== null && xGrandParent !== null && x === xParent.left && xParent === xGrandParent.right) {
         this.rightRotate(xParent);
+        x = xParent;
     }
     this.insertFixUpC(x);
    }
