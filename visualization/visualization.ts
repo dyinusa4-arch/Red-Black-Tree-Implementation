@@ -66,6 +66,16 @@ function drawNode(node: Node1<number>, x: number, y: number) {
     svg.appendChild(text);
 }
 
-if (root !== null) {
-    drawNode(root, 400, 50);
+
+function displayNodes(node: Node1<number> | null, x: number, y: number) {
+    if (node === null) {
+        return;
+    }
+
+    //displays root
+    drawNode(node, x, y);
+    displayNodes(node.left, x - 100, y + 50);
+    displayNodes(node.right, x + 100, y + 50);
 }
+
+displayNodes(root, 400, 50);
