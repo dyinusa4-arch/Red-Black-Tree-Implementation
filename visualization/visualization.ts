@@ -74,8 +74,8 @@ function displayNodes(node: Node1<number> | null, x: number, y: number, isLeftCh
 
     //creates connection lines
     if (isLeftChild !== null) {
-    const parentX = isLeftChild ? x + 100 : x - 100;
-    const parentY = y - 50;
+    const parentX = isLeftChild ? x + 85 : x - 85;
+    const parentY = y - 40;
 
     const line = document.createElementNS(
         "http://www.w3.org/2000/svg",
